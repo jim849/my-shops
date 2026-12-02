@@ -72,6 +72,10 @@ jobs:
               photos = [p for p in re.findall(r'<img data-src="([^"]*)"', html) if p]
               broken = [p for p in photos if not photo_ok(p.replace("&amp;", "&"))]
               missing = len(re.findall(r'<img data-src=""', html))
+              for url in broken:
+                  print("Image URL failed:", json.dumps(url))
+              if missing:
+                  print("Empty image URL count:", missing)
               if broken or missing:
                   problems.append("%d photo(s) missing or broken (Designer)" % (len(broken) + missing))
               # 2. A slogan, products, and a price for every product.
